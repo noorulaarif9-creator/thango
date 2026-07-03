@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Love | Special Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Great+Vibes&family=Montserrat:wght@800;900&family=Pacifico&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0f0208;
+            --login-bg: radial-gradient(circle at center, #410a26 0%, #0f0208 100%);
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-color: #ffffff;
+            --love-red: #ff0040;
+            --birthday-pink: #ff69b4;
+            --gold-grad: linear-gradient(45deg, #ff0040, #ff9a9e);
+            --paper: #fffafa;
+            --accent: #ff0055;
+            --red-line: rgba(255, 0, 64, 0.3);
+            --bokeh-bg: radial-gradient(circle at center, #2d051a 0%, #0f0208 100%);
+            
+            --btn-border: #ffffff;
+            --btn-text: #ffffff;
+            --btn-hover-bg: #ff0040;
+            --btn-hover-text: #ffffff;
+        }
+
+        [data-theme="light"] {
+            --bg: #fff0f5;
+            --login-bg: radial-gradient(circle at center, #ffe4e1 0%, #fff0f5 100%);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-color: #4a0e2e;
+            --bokeh-bg: radial-gradient(circle at center, #ffccd5 0%, #fff0f5 100%);
+            
+            --btn-border: #4a0e2e;
+            --btn-text: #4a0e2e;
+            --btn-hover-bg: #4a0e2e;
+            --btn-hover-text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: background 0.5s, color 0.5s; }
+
+        body {
+            background: var(--bg);
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        #bg-emojis {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        #theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            background: var(--love-red);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,0,64,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        #login-page {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--login-bg);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; transition: 1s ease-in-out;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 46, 99, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            width: 350px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-bottom: 30px;
+            color: var(--birthday-pink);
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        .input-group { position: relative; margin-bottom: 20px; }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 77, 109, 0.4);
+            border-radius: 12px;
+            color: var(--text-color);
+            outline: none;
+        }
+
+        .toggle-pass {
+            position: absolute; right: 15px; top: 50%;
+            transform: translateY(-50%); cursor: pointer;
+            color: var(--birthday-pink); opacity: 0.7;
+        }
+
+        .main-content { opacity: 0; }
+        .content-active { opacity: 1; animation: fadeInBody 2s ease-in forwards; }
+
+        @keyframes fadeInBody { to { opacity: 1; } }
+
+        #particles-js {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; background: var(--bokeh-bg); overflow: hidden;
+        }
+
+        .bokeh {
+            position: absolute; border-radius: 50%; opacity: 0;
+            filter: blur(8px); animation: floating 15s infinite linear; bottom: -100px;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-120vh) translateX(50px); opacity: 0; }
+        }
+
+        .page {
+            position: absolute; width: 100%; height: 100%;
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 30px; text-align: center; z-index: 10;
+        }
+
+        .active { display: flex; animation: reveal 0.8s ease-out forwards; }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.9) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .premium-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            background: var(--gold-grad); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(255, 46, 99, 0.4));
+            margin-bottom: 10px;
+        }
+
+        .notebook-page {
+            background: var(--paper); color: #333;
+            width: 90%; max-width: 600px; padding: 60px 30px 40px 60px;
+            border-radius: 4px; position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); transform: rotate(-1deg);
+            border-left: 12px solid #ffb6c1;
+            background-image: repeating-linear-gradient(var(--paper) 0px, var(--paper) 39px, #ffe4e1 40px);
+        }
+
+        .notebook-page::before {
+            content: ''; position: absolute; left: 50px; top: 0;
+            width: 2px; height: 100%; background: rgba(255, 0, 64, 0.2);
+        }
+
+        #nextBtn {
+            border: 2px solid #ff0040 !important;
+            color: #ff0040 !important;
+            font-weight: 800 !important;
+        }
+        
+        #nextBtn:hover {
+            background: #ff0040 !important;
+            color: #ffffff !important;
+        }
+
+        .spiral {
+            position: absolute; left: 15px; top: 20px;
+            display: flex; flex-direction: column; gap: 25px;
+        }
+        .hole { width: 20px; height: 20px; background: #2d051a; border-radius: 50%; }
+
+        #typewriter {
+            font-family: 'Shadows Into Light', cursive; font-size: 1.6rem;
+            line-height: 40px; color: #b91d47; text-align: left;
+            height: 320px; overflow-y: auto; font-weight: 600; white-space: pre-wrap;
+        }
+
+        .ribbon-container { width: 100vw; height: 350px; overflow: hidden; margin: 20px 0; position: relative; }
+        .track { display: flex; gap: 30px; width: max-content; animation: scroll 30s linear infinite; padding: 20px; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .card {
+            flex: 0 0 220px; height: 280px; background: white; padding: 12px 12px 45px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5); border: 1px solid #ffccd5;
+            transition: 0.4s; cursor: pointer;
+        }
+        
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+
+        #image-viewer {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 5000; justify-content: center; align-items: center;
+        }
+        #image-viewer img { max-width: 90%; max-height: 80%; border: 8px solid white; border-radius: 5px; }
+
+        /* Polaroid Pop-up Design */
+        #special-pop-view {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 6000; justify-content: center; align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .polaroid-card {
+            background: #ffffff; padding: 20px 20px 25px 20px; width: 340px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6); border-radius: 2px;
+            transform: rotate(-3deg); animation: popScale 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            text-align: center;
+        }
+        @keyframes popScale { from { transform: scale(0.7) rotate(10deg); opacity: 0; } to { transform: scale(1) rotate(-3deg); opacity: 1; } }
+        .polaroid-card img { width: 100%; height: 300px; object-fit: cover; border: 1px solid #eee; }
+        .polaroid-text {
+            font-family: 'Shadows Into Light', cursive; font-size: 1.8rem;
+            color: #b91d47; text-align: center; margin-top: 15px; font-weight: bold;
+        }
+
+        .miss-you-text {
+            font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 10vw, 4rem);
+            color: var(--text-color); font-weight: 900; letter-spacing: -1px; line-height: 0.9;
+        }
+
+        .dosthu-text {
+            font-family: 'Pacifico', cursive; font-size: clamp(3rem, 10vw, 5rem);
+            color: var(--love-red); text-shadow: 0 0 20px rgba(255, 0, 64, 0.5);
+        }
+
+        .btn {
+            margin-top: 30px; 
+            padding: 15px 40px; 
+            background: transparent;
+            border: 2.5px solid var(--btn-border); 
+            color: var(--btn-text); 
+            border-radius: 50px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            letter-spacing: 2px; 
+            cursor: pointer; 
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; 
+            z-index: 100;
+            display: inline-block;
+        }
+
+        .btn:hover { 
+            background: var(--btn-hover-bg); 
+            color: var(--btn-hover-text); 
+            box-shadow: 0 0 25px var(--love-red); 
+            transform: translateY(-3px) scale(1.05); 
+            border-color: transparent;
+        }
+
+        /* Polaroid Cute Wish Button Custom Styles */
+        .polaroid-card .btn {
+            margin-top: 15px;
+            padding: 10px 30px;
+            font-size: 0.85rem;
+            border-color: #b91d47;
+            color: #b91d47;
+        }
+        .polaroid-card .btn:hover {
+            background: #b91d47;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(185, 29, 71, 0.4);
+        }
+
+        .flying-emoji {
+            position: fixed; bottom: -60px; font-size: 2.5rem;
+            pointer-events: none; z-index: 5; animation: flyUp 4.5s ease-in forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-115vh) scale(1.5) rotate(25deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-emojis"></div>
+
+    <div id="image-viewer" onclick="closeImage()">
+        <span style="position: absolute; top: 30px; right: 30px; color: white; font-size: 3rem; cursor: pointer;">&times;</span>
+        <img id="full-image">
+    </div>
+
+    <!-- Polaroid Pop-up View -->
+    <div id="special-pop-view">
+        <div class="polaroid-card">
+            <!-- உங்களது ஸ்பெஷல் புகைப்பட பாத் (Local assets folder-ல் இருக்க வேண்டிய முக்கிய படம்) -->
+            <img id="special-image" src="assets/special.jpg" onerror="this.onerror=null; this.src='https://picsum.photos/400/500?random=99';">
+            <div class="polaroid-text">You & me forever ❤️</div>
+            <button class="btn" onclick="goToFinalPage()">✨ Cute Wish</button>
+        </div>
+    </div>
+
+    <button id="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
+    <div id="login-page">
+        <div class="login-card">
+            <h2>Hey Beautiful ❤️</h2>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Nick name?" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Love code?">
+                <i class="fas fa-eye toggle-pass" id="toggleEye" onclick="togglePassword()"></i>
+            </div>
+            <button class="btn" style="width: 100%; margin-top: 10px;" onclick="checkLogin()">Love Login</button>
+            <p id="login-error" style="color: #ff4d6d; font-size: 0.8rem; margin-top: 15px; display: none;">Password Thappu! Marupadiyum try pannu..</p>
+        </div>
+    </div>
+
+    <div id="main-content-wrapper" class="main-content">
+        <div id="particles-js"></div>
+
+        <div id="page1" class="page active">
+            <h1 class="premium-title"> Happy birthday dear love🌹</h1>
+            <p style="opacity: 0.8; letter-spacing: 4px; font-size: 0.9rem; font-weight: bold; color: var(--birthday-pink);"></p>
+            <button class="btn" onclick="startJourney()">Open Surprise</button>
+        </div>
+
+        <div id="page2" class="page">
+            <div class="notebook-page">
+                <button class="skip-btn" id="skipBtn" style="position: absolute; top: 15px; right: 20px; background: none; border: 1.5px solid #ff0040; color: #ff0040; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-weight: bold;" onclick="skipTyping()">SKIP >></button>
+                <div class="spiral">
+                    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+                    <div class="hole"></div><div class="hole"></div>
+                </div>
+                <div id="typewriter"></div>
+                <button class="btn" id="nextBtn" style="visibility:hidden; float:right; padding: 10px 20px; font-size: 0.8rem;" onclick="nextPage('page3', 'bday')">Our Moments</button>
+            </div>
+        </div>
+
+        <div id="page3" class="page">
+            <h2 style="font-family: 'Great Vibes'; font-size: 4rem; color: var(--birthday-pink); margin-bottom: 20px;">Sweet Memories</h2>
+            <div class="ribbon-container">
+                <div class="track" id="photoTrack"></div>
+            </div>
+            <button class="btn" style="border-color: #ff69b4; color: #ff69b4;" onclick="openSpecialPop()">💖 Special</button>
+        </div>
+
+        <div id="page4" class="page">
+            <h1 class="miss-you-text">HAPPY BIRTHDAY</h1>
+            <span class="dosthu-text"> Thangoo 🎀 </span>
+            <p style="margin-top: 20px; font-style: italic; opacity: 0.9; max-width: 500px; font-size: 1.1rem;"> Happy birthday to a sweet soul 🌸💫<br>
+            <br> you deserve every good thing that come's your way, ❤️ <br>I hope your birthday is as sweet as you. Have a blast. Happy birthday!🫂💕
+            </p>
+            <button class="btn" onclick="location.reload()">Love Loop</button>
+        </div>
+    </div>
+
+    <script>
+        function createBgHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'flying-emoji';
+            heart.style.zIndex = "-1";
+            heart.style.opacity = "0.5";
+            const hearts = ['❤️', '💖', '💕', '💗', '💓'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 95 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('bg-emojis').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createBgHeart, 600);
+
+        function toggleTheme() {
+            const body = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('toggleEye');
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                icon = 'fa-eye-slash';
+                eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passInput.type = "password";
+                eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('login-error');
+
+            if(user === "balamurugan" && pass === "1106") {
+                document.getElementById('login-page').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-page').style.display = 'none';
+                    document.getElementById('main-content-wrapper').classList.add('content-active');
+                    createBokeh();
+                }, 1000);
+            } else {
+                error.style.display = 'block';
+                setTimeout(() => { error.style.display = 'none'; }, 2000);
+            }
+        }
+
+        function createBokeh() {
+            const bg = document.getElementById('particles-js');
+            const colors = ['#ff0040', '#ff69b4', '#ffffff', '#ff1493']; 
+            for (let i = 0; i < 40; i++) {
+                let circle = document.createElement('div');
+                circle.className = 'bokeh';
+                let size = Math.random() * 50 + 10 + 'px';
+                circle.style.width = size; circle.style.height = size;
+                circle.style.left = Math.random() * 100 + 'vw';
+                circle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                circle.style.animationDelay = Math.random() * 15 + 's';
+                circle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                bg.appendChild(circle);
+            }
+        }
+
+        // உங்களது கேலரி புகைப்படங்களின் லிஸ்ட் (assets folder-ல் இருக்க வேண்டும்)
+        const myImages = [
+            'assets/img-1.jpg', 'assets/img-2.jpg', 'assets/img-3.jpg', 'assets/img-4.jpg', 'assets/img-5.jpg', 
+            'assets/img-6.jpg', 'assets/img-7.jpg', 'assets/img-8.jpg', 'assets/img-9.jpg', 'assets/img-10.jpg'
+        ];
+
+        const letter = ` Dear my Partner 💕🫂\n\nHappiest birthday to my favourite one\n\nHappy Birthday to the most special person in my life🎂✨\n\nYou are not just my boyfriend, you are my safe place, my biggest smile, and my strongest support\n\nEvery moment with you feels magical, and I'm so grateful to have you by my side May this year bring you all the happiness, success, and love that you truly deserve 🥰💘\nI promise to stand with you in every phase of life, laughing, growing, and dreaming ✨💍\n\ntogether Love you today, tomorrow, and always 🎂🥳 \n\n-\nWith lots of love,\nYour's Partner 💕🫂🌷`;
+
+        let emojiInterval;
+        let typingTimer;
+        let isTyping = false;
+        const emojiSets = {
+            bday: ['❤️', '🎂', '🎉', '💖', '🎁', '✨', '🎈'],
+            love: ['🥰', '💘', '🌹', '💖', '✨', '💍']
+        };
+
+        function createEmoji(type) {
+            const emoji = document.createElement('div');
+            emoji.className = 'flying-emoji';
+            const set = emojiSets[type];
+            emoji.innerHTML = set[Math.floor(Math.random() * set.length)];
+            emoji.style.left = Math.random() * 95 + 'vw';
+            emoji.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 4500);
+        }
+
+        function startEmojis(type) {
+            if(emojiInterval) clearInterval(emojiInterval);
+            emojiInterval = setInterval(() => createEmoji(type), 500);
+        }
+
+        function nextPage(id, emojiType) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(emojiType) startEmojis(emojiType);
+            if(id === 'page3') loadGallery();
+        }
+
+        function startJourney() {
+            nextPage('page2', 'bday');
+            const el = document.getElementById('typewriter');
+            const btn = document.getElementById('nextBtn');
+            let i = 0; el.innerHTML = "";
+            isTyping = true;
+            function typing() {
+                if (isTyping && i < letter.length) {
+                    el.innerHTML += letter.charAt(i);
+                    el.scrollTop = el.scrollHeight;
+                    i++; typingTimer = setTimeout(typing, 45); 
+                } else if (i >= letter.length) { 
+                    btn.style.visibility = 'visible';
+                    document.getElementById('skipBtn').style.display = 'none';
+                }
+            }
+            setTimeout(typing, 800);
+        }
+
+        function skipTyping() {
+            isTyping = false;
+            clearTimeout(typingTimer);
+            const el = document.getElementById('typewriter');
+            const btn = document.getElementById('nextBtn');
+            el.innerHTML = letter.split('\n').join('<br>');
+            btn.style.visibility = 'visible';
+            document.getElementById('skipBtn').style.display = 'none';
+            el.scrollTop = 0;
+        }
+
+        function loadGallery() {
+            const track = document.getElementById('photoTrack');
+            track.innerHTML = ""; 
+            const displayImages = [...myImages, ...myImages]; 
+            displayImages.forEach((src, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.transform = `rotate(${Math.random() * 12 - 6}deg)`;
+                
+                const img = document.createElement('img');
+                // (Fallback)
+                img.onerror = function() { 
+                    this.onerror = null;
+                    this.src = 'assets/s-1.jpg' + index; 
+                };
+                img.src = src; 
+                
+                card.onclick = function() {
+                    document.getElementById('full-image').src = img.src;
+                    document.getElementById('image-viewer').style.display = 'flex';
+                };
+
+                card.appendChild(img);
+                track.appendChild(card);
+            });
+        }
+
+        function closeImage() {
+            document.getElementById('image-viewer').style.display = 'none';
+        }
+
+        function openSpecialPop() {
+            document.getElementById('special-pop-view').style.display = 'flex';
+        }
+
+        function goToFinalPage() {
+            document.getElementById('special-pop-view').style.display = 'none';
+            nextPage('page4', 'love');
+        }
+    </script>
+</body>
+</html>
